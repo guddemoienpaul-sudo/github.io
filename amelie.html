@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday! 🎁</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: radial-gradient(circle at top, #3b1d5e 0%, #160a26 100%);
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+      overflow-x: hidden;
+    }
+
+    /* Subtle falling snowflakes */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .snowflake {
+      position: absolute;
+      top: -10%;
+      color: #fff;
+      opacity: 0.7;
+      user-select: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+    .snowflake:nth-child(1) { left: 10%; font-size: 1.2rem; animation-duration: 7s; animation-delay: 0s; }
+    .snowflake:nth-child(2) { left: 25%; font-size: 0.9rem; animation-duration: 9s; animation-delay: 2s; }
+    .snowflake:nth-child(3) { left: 45%; font-size: 1.4rem; animation-duration: 6s; animation-delay: 1s; }
+    .snowflake:nth-child(4) { left: 65%; font-size: 1rem;   animation-duration: 8s; animation-delay: 3s; }
+    .snowflake:nth-child(5) { left: 80%; font-size: 1.3rem; animation-duration: 7s; animation-delay: 0.5s; }
+    .snowflake:nth-child(6) { left: 92%; font-size: 0.8rem; animation-duration: 10s; animation-delay: 2.5s; }
+
+    /* Birthday card frame */
+    .card {
+      position: relative;
+      z-index: 2;
+      background: #6a1b9a;
+      padding: 12px;
+      border-radius: 18px;
+      border: 3px solid #ffd54f;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 213, 79, 0.3);
+      max-width: 480px;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    .header {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      color: #fff8e7;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .video-wrapper {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Big play with sound button */
+    #play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(135deg, #ffd54f 0%, #ffb300 100%);
+      color: #1b1b1b;
+      border: 2px solid #fff;
+      padding: 15px 26px;
+      border-radius: 50px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+      z-index: 5;
+      white-space: nowrap;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    .footer {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: #f3e5f5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="snow-container" aria-hidden="true">
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+  </div>
+
+  <div class="card">
+    <div class="header">🎁 Happy Birthday! 🎁</div>
+
+    <div class="video-wrapper">
+      <button id="play-btn">▶️ Play Birthday Video</button>
+      <video id="bday-video" loop playsinline controls preload="metadata">
+        <source src="output.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="footer">🎂 🎂</div>
+  </div>
+
+  <script>
+    const video = document.getElementById('bday-video');
+    const playBtn = document.getElementById('play-btn');
+
+    function startVideo() {
+      video.muted = false;
+      video.volume = 1.0;
+      video.play();
+      playBtn.style.display = 'none';
+    }
+
+    playBtn.addEventListener('click', startVideo);
+    video.addEventListener('play', () => {
+      playBtn.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
