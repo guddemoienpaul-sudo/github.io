@@ -3,158 +3,283 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday! 🎁</title>
+  <title>Birthday Amélie</title>
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 20px;
-      background: radial-gradient(circle at top, #3b1d5e 0%, #160a26 100%);
-      color: #fff;
-      font-family: system-ui, -apple-system, sans-serif;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
-      box-sizing: border-box;
-      overflow-x: hidden;
+      gap: 0.9rem;
+      padding: 1rem;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #ffffff;
     }
 
-    /* Subtle falling snowflakes */
-    .snow-container {
+    /* Snowflakes overlay across the whole page */
+    canvas {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       z-index: 10;
     }
-    .snowflake {
-      position: absolute;
-      top: -10%;
-      color: #fff;
-      opacity: 0.7;
-      user-select: none;
-      animation: fall linear infinite;
-    }
-    @keyframes fall {
-      to { transform: translateY(110vh) rotate(360deg); }
-    }
-    .snowflake:nth-child(1) { left: 10%; font-size: 1.2rem; animation-duration: 7s; animation-delay: 0s; }
-    .snowflake:nth-child(2) { left: 25%; font-size: 0.9rem; animation-duration: 9s; animation-delay: 2s; }
-    .snowflake:nth-child(3) { left: 45%; font-size: 1.4rem; animation-duration: 6s; animation-delay: 1s; }
-    .snowflake:nth-child(4) { left: 65%; font-size: 1rem;   animation-duration: 8s; animation-delay: 3s; }
-    .snowflake:nth-child(5) { left: 80%; font-size: 1.3rem; animation-duration: 7s; animation-delay: 0.5s; }
-    .snowflake:nth-child(6) { left: 92%; font-size: 0.8rem; animation-duration: 10s; animation-delay: 2.5s; }
 
-    /* Birthday card frame */
-    .card {
+    /* Boxless floating header text */
+    .header {
       position: relative;
       z-index: 2;
-      background: #6a1b9a;
-      padding: 12px;
-      border-radius: 18px;
-      border: 3px solid #ffd54f;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 213, 79, 0.3);
-      max-width: 480px;
-      width: 100%;
-      box-sizing: border-box;
       text-align: center;
+      animation: fadeInScale 1.5s ease-out forwards;
     }
 
-    .header {
-      font-size: 1.4rem;
+    .subtitle {
+      font-size: 1.05rem;
+      letter-spacing: 0.45rem;
+      text-transform: uppercase;
+      color: #a8d8ea;
+      margin-bottom: 0.15rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .name {
+      font-size: 3.3rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 10px;
-      color: #fff8e7;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+      line-height: 1.05;
+      background: linear-gradient(45deg, #ffffff, #ffdde1, #ee9ca7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 3s ease-in-out infinite alternate;
     }
 
+    /* Larger portrait video frame */
     .video-wrapper {
       position: relative;
-      border-radius: 10px;
+      z-index: 2;
+      height: 76vh;
+      aspect-ratio: 9 / 16;
+      max-width: 92vw;
+      border-radius: 24px;
       overflow: hidden;
-      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.7);
+      background: #0d121a;
     }
 
     video {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.25);
       display: block;
     }
 
-    /* Big play with sound button */
-    #play-btn {
+    /* Centered Play Button Overlay */
+    #playOverlay {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: linear-gradient(135deg, #ffd54f 0%, #ffb300 100%);
-      color: #1b1b1b;
-      border: 2px solid #fff;
-      padding: 15px 26px;
-      border-radius: 50px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+      inset: 0;
       z-index: 5;
-      white-space: nowrap;
-      animation: pulse 1.8s infinite;
+      background: rgba(9, 10, 15, 0.35);
+      backdrop-filter: blur(2px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: opacity 0.3s ease;
     }
 
-    @keyframes pulse {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); }
-      50% { transform: translate(-50%, -50%) scale(1.06); }
+    #playOverlay.hidden {
+      opacity: 0;
+      pointer-events: none;
     }
 
-    .footer {
-      margin-top: 10px;
-      font-size: 0.95rem;
-      color: #f3e5f5;
+    .play-btn {
+      background: linear-gradient(135deg, #ee9ca7, #ffdde1);
+      color: #1b2735;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.04rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 30px rgba(238, 156, 167, 0.5);
+    }
+
+    @keyframes fadeInScale {
+      0% {
+        opacity: 0;
+        transform: translateY(-12px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes glow {
+      from {
+        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.35));
+      }
+      to {
+        filter: drop-shadow(0 0 22px rgba(238, 156, 167, 0.85));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .subtitle {
+        font-size: 0.95rem;
+      }
+      .name {
+        font-size: 2.6rem;
+      }
+      .video-wrapper {
+        height: 74vh;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="snow-container" aria-hidden="true">
-    <div class="snowflake">❄</div>
-    <div class="snowflake">❅</div>
-    <div class="snowflake">❄</div>
-    <div class="snowflake">❆</div>
-    <div class="snowflake">❄</div>
-    <div class="snowflake">❅</div>
+  <canvas id="snowCanvas"></canvas>
+
+  <div class="header">
+    <div class="subtitle">Birthday</div>
+    <div class="name">Amélie</div>
   </div>
 
-  <div class="card">
-    <div class="header">🎁 Happy Birthday! 🎁</div>
+  <div class="video-wrapper">
+    <video id="portraitVideo" src="output.mp4" playsinline preload="auto"></video>
 
-    <div class="video-wrapper">
-      <button id="play-btn">▶️ Play Birthday Video</button>
-      <video id="bday-video" loop playsinline controls preload="metadata">
-        <source src="output.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
+    <div id="playOverlay" onclick="startVideo()">
+      <button class="play-btn" type="button">▶ Play Video</button>
     </div>
-
-    <div class="footer">🎂 🎂</div>
   </div>
 
   <script>
-    const video = document.getElementById('bday-video');
-    const playBtn = document.getElementById('play-btn');
+    const video = document.getElementById('portraitVideo');
+    const playOverlay = document.getElementById('playOverlay');
 
-    function startVideo() {
+    function restartAndPlay() {
       video.muted = false;
-      video.volume = 1.0;
-      video.play();
-      playBtn.style.display = 'none';
+      if (video.ended) {
+        video.load();
+      } else {
+        video.currentTime = 0;
+      }
+      video.play().catch(() => {
+        playOverlay.classList.remove('hidden');
+      });
     }
 
-    playBtn.addEventListener('click', startVideo);
-    video.addEventListener('play', () => {
-      playBtn.style.display = 'none';
-    });
-  </script>
+    function startVideo() {
+      playOverlay.classList.add('hidden');
+      if (video.ended || video.currentTime >= (video.duration - 0.1)) {
+        video.load();
+      }
+      video.muted = false;
+      video.play();
+    }
 
+    // Reliable loop when video reaches the end
+    video.addEventListener('ended', () => {
+      restartAndPlay();
+    });
+
+    // Clicking the video while playing pauses it and brings the Play button back
+    video.addEventListener('click', () => {
+      if (!video.paused) {
+        video.pause();
+        playOverlay.classList.remove('hidden');
+      }
+    });
+
+    // Snowfall animation
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width, height;
+    let snowflakes = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Snowflake {
+      constructor() {
+        this.reset(true);
+      }
+
+      reset(initial = false) {
+        this.x = Math.random() * width;
+        this.y = initial ? Math.random() * height : -10;
+        this.radius = Math.random() * 3.5 + 1;
+        this.speedY = Math.random() * 1.5 + 0.5;
+        this.speedX = Math.random() * 1 - 0.5;
+        this.opacity = Math.random() * 0.7 + 0.3;
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX + Math.sin(this.y * 0.01) * 0.3;
+
+        if (this.y > height) {
+          this.reset();
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+        ctx.fill();
+      }
+    }
+
+    function initSnow() {
+      snowflakes = [];
+      const count = Math.floor((width * height) / 8000);
+      for (let i = 0; i < count; i++) {
+        snowflakes.push(new Snowflake());
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (const flake of snowflakes) {
+        flake.update();
+        flake.draw();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    initSnow();
+    animate();
+  </script>
 </body>
 </html>
+
