@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rallye - Station 5</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      padding: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 15px;
+      margin: 15px 0;
+      border: 3px solid #ffcc00;
+    }
+    input {
+      width: 80%;
+      padding: 12px;
+      font-size: 18px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    #feedback {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #e74c3c;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🔍 Nummer 5</h1>
+    <p>Löse folgendes Rätsel</p>
+    
+    <!-- Your riddle image -->
+    <img src="wp5.png" alt="Riddle Image">
+    
+    <br>
+    <input type="text" id="answerInput" placeholder="Schreiw deng Aentwert hei..." onkeypress="handleEnter(event)">
+    <br>
+    <button onclick="checkAnswer()">Richteg?</button>
+    
+    <p id="feedback"></p>
+  </div>
+
+  <script>
+    function checkAnswer() {
+      // 1. SET YOUR SECRET ANSWER HERE (keep it lowercase)
+      const correctAnswer = "14"; 
+      
+      // 2. SET THE NEXT PAGE FILENAME HERE
+      const nextPage = "to6.html"; 
+
+      // Get what the kids typed, remove spaces at ends, and make lowercase
+      const userAnswer = document.getElementById("answerInput").value.trim().toLowerCase();
+      const feedback = document.getElementById("feedback");
+
+      if (userAnswer === correctAnswer) {
+        feedback.style.color = "green";
+        feedback.innerText = "🎉 SUPER! Hei den nexten Hinweis...";
+        setTimeout(() => {
+          window.location.href = nextPage;
+        }, 1000); // Waits 1 second before moving to the next page
+      } else {
+        feedback.style.color = "#e74c3c";
+        feedback.innerText = "❌ An nach een mol.";
+      }
+    }
+
+    // Allows kids to press "Enter" on the keyboard instead of clicking the button
+    function handleEnter(event) {
+      if (event.key === "Enter") {
+        checkAnswer();
+      }
+    }
+  </script>
+
+</body>
+</html>
+
